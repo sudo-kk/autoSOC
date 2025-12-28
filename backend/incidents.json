@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "incident_id": "INC-832C80",
+    "incident_type": "SSH Brute Force Attack",
+    "severity": "HIGH",
+    "confidence": 0.95,
+    "ioc": [
+      "192.168.1.200"
+    ],
+    "timeline": [
+      {
+        "timestamp": "2025-12-28T17:56:24Z",
+        "user": "admin",
+        "ip": "192.168.1.200",
+        "status": "fail",
+        "method": "password",
+        "port": 22
+      },
+      {
+        "timestamp": "2025-12-28T17:56:24Z",
+        "user": "admin",
+        "ip": "192.168.1.200",
+        "status": "fail",
+        "method": "password",
+        "port": 22
+      },
+      {
+        "timestamp": "2025-12-28T17:56:25Z",
+        "user": "admin",
+        "ip": "192.168.1.200",
+        "status": "fail",
+        "method": "password",
+        "port": 22
+      },
+      {
+        "timestamp": "2025-12-28T17:56:25Z",
+        "user": "admin",
+        "ip": "192.168.1.200",
+        "status": "fail",
+        "method": "password",
+        "port": 22
+      },
+      {
+        "timestamp": "2025-12-28T17:56:25Z",
+        "user": "admin",
+        "ip": "192.168.1.200",
+        "status": "fail",
+        "method": "password",
+        "port": 22
+      }
+    ],
+    "recommendations": [
+      "Lock affected user account",
+      "Force password reset",
+      "Block source IP",
+      "Notify SOC team"
+    ],
+    "ai_summary": "\ud83d\udea8 **Incident Report: SSH Brute Force Attempt**\n\nImmediate analysis of system logs reveals a rapid succession of 5 failed login attempts targeting the `admin` user via SSH (port 22). All attempts originated from IP address `192.168.1.200` within a 2-second window.\n\nKey findings:\n*   **Targeted User:** `admin`\n*   **Service:** SSH (Port 22)\n*   **Source IP:** `192.168.1.200`\n*   **Outcome:** All attempts failed.\n\nThis activity indicates an active brute-force attack. Immediate action is required to prevent unauthorized access. \ud83d\udee1\ufe0f"
+  },
+  {
+    "incident_id": "INC-2F35B6",
+    "incident_type": "Reconnaissance Activity",
+    "severity": "MEDIUM",
+    "confidence": 0.8,
+    "ioc": [
+      "203.0.113.88"
+    ],
+    "timeline": [
+      {
+        "timestamp": "2025-12-28T17:56:32Z",
+        "ip": "203.0.113.88",
+        "url": "/admin.php",
+        "status": 403,
+        "user_agent": "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)",
+        "method": "GET"
+      },
+      {
+        "timestamp": "2025-12-28T17:56:33Z",
+        "ip": "203.0.113.88",
+        "url": "/admin.php",
+        "status": 403,
+        "user_agent": "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)",
+        "method": "GET"
+      },
+      {
+        "timestamp": "2025-12-28T17:56:33Z",
+        "ip": "203.0.113.88",
+        "url": "/.env",
+        "status": 403,
+        "user_agent": "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)",
+        "method": "GET"
+      }
+    ],
+    "recommendations": [
+      "Block source IP at firewall",
+      "Review WAF logs",
+      "Check for vulnerability scans"
+    ],
+    "ai_summary": null
+  }
+]

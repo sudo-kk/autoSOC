@@ -1,19 +1,21 @@
-FROM python:3.9-slim
+FROM python:3.10-slim
 
 WORKDIR /app
 
-# Install dependencies
-COPY requirements.txt .
-# If requirements.txt is missing, we install manually based on imports
-# But let's assume user might not have it, so we install generic logic
-RUN pip install fastapi uvicorn google-generativeai
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy code
+# Copy requirements if they exist, otherwise install manually
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt || \
+    pip install --no-cache-dir fastapi uvicorn google-generativeai pydantic python-multipart requests
+
 COPY . .
 
-# Create logs directory
-RUN mkdir -p logs
-
+# Expose port
 EXPOSE 8000
 
+# Run the application
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

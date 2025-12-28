@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: autosoc-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - logs_volume:/app/logs
+
+  frontend:
+    build: ./frontend
+    container_name: autosoc-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+  demo_app:
+    build: ./demo_app
+    container_name: autosoc-demo
+    ports:
+      - "5000:5000"
+    volumes:
+      # Demo app writes to ../backend/logs relative to itself
+      # If WORKDIR is /app, it writes to /backend/logs
+      - logs_volume:/backend/logs
+
+volumes:
+  logs_volume:

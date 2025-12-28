@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+.next/
+dist/
+out/
+build/
+
+# Logs (Generated Data)
+backend/logs/*.json
+!backend/logs/.gitkeep
+demo_app/logs/
+
+# Sensitive
+.env
+.env.local
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
